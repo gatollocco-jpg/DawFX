@@ -20,6 +20,17 @@ jobs:
           cd "$(dirname "$F")"
           unzip -o ../../AudioDSP-Package.zip -d /tmp/audio-dsp-pkg
           BASE_PKG_DIR=$(find . -type d -path '*com/arisaudiopro' | head -n 1)
+          if [ -z "$BASE_PKG_DIR" ]; then
+            SRC_ROOT=$(find . -type d -path '*src/main/java' | head -n 1)
+            if [ -z "$SRC_ROOT" ]; then
+              SRC_ROOT=$(find . -type d -path '*src/main/kotlin' | head -n 1)
+            fi
+            if [ -z "$SRC_ROOT" ]; then
+              echo "Tidak ketemu folder src/main/java atau src/main/kotlin"
+              exit 1
+            fi
+            BASE_PKG_DIR="$SRC_ROOT/com/arisaudiopro"
+          fi
           mkdir -p "$BASE_PKG_DIR/dsp" "$BASE_PKG_DIR/ui"
           cp /tmp/audio-dsp-pkg/BiquadFilter.kt "$BASE_PKG_DIR/dsp/"
           cp /tmp/audio-dsp-pkg/ParametricEqualizer.kt "$BASE_PKG_DIR/dsp/"
