@@ -13,20 +13,19 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Ekstrak dan build
- 
         run: |
-         unzip -o ArisAudioPro.zip -d proyek
-          F=$(find proyek -name 'settings.gradle*' | head -1)
+          unzip -o ArisAudioPro.zip -d proyek
+          F=$(find proyek -name 'settings.gradle*' | head -n 1)
           test -n "$F" || { echo "settings.gradle tidak ada"; exit 1; }
           cd "$(dirname "$F")"
-         unzip -o ../../AudioDSP-Package.zip -d /tmp/audio-dsp-pkg
-BASE_PKG_DIR=$(find . -type d -path '*com/arisaudiopro' | head -n 1)
-mkdir -p "$BASE_PKG_DIR/dsp" "$BASE_PKG_DIR/ui"
-cp /tmp/audio-dsp-pkg/BiquadFilter.kt "$BASE_PKG_DIR/dsp/"
-cp /tmp/audio-dsp-pkg/ParametricEqualizer.kt "$BASE_PKG_DIR/dsp/"
-cp /tmp/audio-dsp-pkg/CrossoverFilter.kt "$BASE_PKG_DIR/dsp/"
-cp /tmp/audio-dsp-pkg/AudioEngine.kt "$BASE_PKG_DIR/dsp/"
-cp /tmp/audio-dsp-pkg/MixerConsoleUI.kt "$BASE_PKG_DIR/ui/"
+          unzip -o ../../AudioDSP-Package.zip -d /tmp/audio-dsp-pkg
+          BASE_PKG_DIR=$(find . -type d -path '*com/arisaudiopro' | head -n 1)
+          mkdir -p "$BASE_PKG_DIR/dsp" "$BASE_PKG_DIR/ui"
+          cp /tmp/audio-dsp-pkg/BiquadFilter.kt "$BASE_PKG_DIR/dsp/"
+          cp /tmp/audio-dsp-pkg/ParametricEqualizer.kt "$BASE_PKG_DIR/dsp/"
+          cp /tmp/audio-dsp-pkg/CrossoverFilter.kt "$BASE_PKG_DIR/dsp/"
+          cp /tmp/audio-dsp-pkg/AudioEngine.kt "$BASE_PKG_DIR/dsp/"
+          cp /tmp/audio-dsp-pkg/MixerConsoleUI.kt "$BASE_PKG_DIR/ui/"
           if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
             bash gradlew assembleDebug
           else
